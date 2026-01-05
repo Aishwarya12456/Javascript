@@ -1,126 +1,32 @@
-body {
-            font-family: 'Arial', sans-serif;
-            background: #f0f4f8;
-            padding: 20px;
-             border-color:2px solid black;
-            background-image:url("https://img.freepik.com/free-vector/quiz-background-with-flat-objects_23-2147593080.jpg");
-        }
-.quiz-container {
-            background: #fff;
-            padding: 25px;
-            max-width: 800px;
-            margin: auto;
-            border-color:2px solid black;
-            border-radius: 10px;
-            box-shadow: 0 10px 25px rgba(244, 8, 154, 0.1);
-           
-            
-        }
-h2 {
-            text-align: center;
-            margin-bottom: 10px;
-            color: #0c0c0c;
-        }
-#timer {
-            text-align: right;
-            font-weight: bold;
-            margin-bottom: 15px;
-        }
-.progress-bar {
-            width: 100%;
-            background-color: #dddddd;
-            border-radius: 5px;
-            height: 20px;
-            margin-bottom: 20px;
-        }
-.progress-bar-fill {
-            height: 100%;
-            width: 100%;
-            background-color: #8b4dff;
-            transition: width 1s linear;
-        }
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+:root {
+    --accent-color: #e842e0;
+    --base-color: #ff9800;
+    --text-color: #0f0f0f;
+    --input-color: #333333;
 
-
-.question {
-            margin: 20px 0 10px 0;
-        }
-.question p {
-    color: #010101; 
-    font-weight: bold; 
-    font-size: 18px;  
 }
-.options {
-            list-style: none;
-            padding: 0;
-        }
-.options li {
-            margin: 8px 0;
-        }
-.options li label {
-            cursor: pointer;
-            display: block;
-            padding: 8px 12px;
-            border-radius: 5px;
-            border: 1px solid #ddd;
-            background-color: #efeaea;
-            transition: 0.3s;
-        }
-.options li.correct label {
-            background-color: #d4edda;
-            border-color: #28a745;
-            color: #155724;
-        }
-.options li.wrong label {
-            background-color: #f8d7da;
-            border-color: #dc3545;
-            color: #721c24;
-        }
-.options li:hover label {
-            background-color: #ffe5e5;
-            border-color: #ff4d4d;
-        }
-.btn-container {
-            text-align: center;
-            margin-top: 20px;
-        }
-button {
-            padding: 12px 25px;
-            font-size: 16px;
-            cursor: pointer;
-            background-color: #ff4d4d;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            transition: all 0.3s ease;
-        }
-button:hover {
-            background-color: #cc0000;
-            transform: scale(1.05);
-        }
-.progress-report {
-            display: none;
-            margin-top: 20px;
-            padding: 15px;
-            border-radius: 8px;
-            background: #f9f9f9;
-        }
-.review {
-            display: none;
-            margin-top: 20px;
-            padding: 15px;
-            border-radius: 8px;
-            background: #f9f9f9;
-        }
-.review p {
-            margin: 8px 0;
-            font-size: 16px;
-        }
-.correct-text {
-            color: green;
-            font-weight: bold;
-        }
-.wrong-text {
-            color: red;
-            font-weight: bold;
-        }
 
+* {
+    margin: 0;
+    padding: 0;
+   
+}
+html{
+    font-family: poppins, Segoe UI,sans-serif;
+    font-size:12pt;
+    color: var(--text-color);
+    text-align: center;
+
+}
+
+
+body{
+    min-height:100vh;
+    background-image:url("background.jpg");
+    background-size: right;
+    overflow:hidden;
+}
+.wrapper{
+    background-color: var;
+}
