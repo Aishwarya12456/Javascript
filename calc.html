@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+   
+</head>
+<script>
+         function Addition(){
+            let a=Number(document.getElementsByTagName
+                ("input")[0].value);
+            let b=Number(document.getElementsByTagName
+                ("input")[1].value);
+            document.getElementById("result").innerText=a + b;
+        }
+        function substraction(){
+            let a=Number(document.getElementsByTagName
+                ("input")[0].value);
+            let b=Number(document.getElementsByTagName
+                ("input")[1].value);
+            document.getElementById("result").innerText=a - b;
+        }
+        function Multiplication(){
+            let a=Number(document.getElementsByTagName
+                ("input")[0].value);
+            let b=Number(document.getElementsByTagName
+                ("input")[1].value);
+            document.getElementById("result").innerText=a * b;
+        }
+        function Division(){
+            let a=Number(document.getElementsByTagName
+                ("input")[0].value);
+            let b=Number(document.getElementsByTagName
+                ("input")[1].value);
+            document.getElementById("result").innerText= a / b;
+        }
+
+
+    </script>
+</head>
+<body>
+   
+
+    <h1>Welcome to Exercise 1</h1>
+    <p>This is a simple HTML document for Exercise 1.</p>
+    <input type="number" placeholder="First Number">
+    <br>
+    <input type="number" placeholder="Second Number">
+    <br>
+    <br>
+    <button onclick="Addition()">Add</button>
+    &nbsp;&nbsp;
+    <button onclick="Multiplication()">mul</button>
+    &nbsp;&nbsp;
+    <button onclick="substraction()">sub</button>
+    &nbsp;&nbsp;
+    <button onclick="Division()">div</button>
+    &nbsp;&nbsp;
+
+    <p>The result is: <span id="result"></span></p>
+</Body>
+</html>

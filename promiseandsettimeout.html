@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // console.log("started");
+        // setTimeout(()=>{
+        //     console.log(".....Time out..");
+        // },0);
+        // Promise.resolve().then(()=>{
+        //     console.log("Promise inside");
+        // });
+        // console.log("ended");
+        // console.log("Nested promises")
+        // Promise.resolve().then(()=>{
+    
+        //     console.log("inside promise 1.");
+        //      Promise.resolve().then(()=>{
+        //         console.log("promise2.");
+        //     });
+        // });
+        console.log("set timeout inside promise");
+        Promise.resolve().then(()=>{
+            console.log("promise");
+            setTimeout(()=>{
+                console.log("timeout");
+            },0);
+        })
+        console.log("async behaviour in event loop")
+        async function test()
+        {
+            console.log("first statement");
+            await Promise.resolve();
+            console.log("Second statement");
+        }
+        test();
+        console.log("Third statement");
+    </script>
+</body>
+</html>

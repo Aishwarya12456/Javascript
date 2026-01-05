@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HTML/CSS Quiz with Highlighted Answers</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="quiz-container">
+        <div id="timer">Time Left: <span id="time">60 sec</span> </div>
+        <div class="progress-bar"><div class="progress-bar-fill" id="progressFill"></div></div>
+        <h2>HTML/CSS Quiz Portal</h2>
+
+        <form id="quizForm">
+            <div class="question" id="q1">
+                <p>1.What does HTML stand for?</p>
+                <ul class="options">
+                    <li><label><input type="radio" name="q1" value="1">Hyper Text Markup Language</label></li>
+                    <li><label><input type="radio" name="q1" value="0">Home Tool Markup Language</label></li>
+                    <li><label><input type="radio" name="q1" value="0">Hyperlinks and Text Markup Language</label></li>
+                    <li><label><input type="radio" name="q1" value="0">Hyperlinking Text Machine Language</label></li>
+                </ul>
+            </div>
+            <div class="question" id="q2">
+                <p>2. Which HTML tag is used to create a link?</p>
+                <ul class="options">
+                    <li><label><input type="radio" name="q2" value="0">link</label></li>
+                    <li><label><input type="radio" name="q2" value="1">a</label></li>
+                    <li><label><input type="radio" name="q2" value="0">p</label></li>
+                    <li><label><input type="radio" name="q2" value="0">href</label></li>
+                </ul>
+            </div>
+            <div class="question" id="q3">
+                <p>3. Which CSS property is used to change text color?</p>
+                <ul class="options">
+                    <li><label><input type="radio" name="q3" value="1">color</label></li>
+                    <li><label><input type="radio" name="q3" value="0">background-color</label></li>
+                    <li><label><input type="radio" name="q3" value="0">font-style</label></li>
+                    <li><label><input type="radio" name="q3" value="0">text-decoration</label></li>
+                </ul>
+            </div>
+            <div class="question" id="q4">
+                <p>4. Which HTML tag is used for inserting an image?</p>
+                <ul class="options">
+                    <li><label><input type="radio" name="q4" value="0">&lt;picture&gt;</label></li>
+                    <li><label><input type="radio" name="q4" value="0">&lt;image&gt;</label></li>
+                    <li><label><input type="radio" name="q4" value="1">&lt;img&gt;</label></li>
+                    <li><label><input type="radio" name="q4" value="0">&lt;src&gt;</label></li>
+                </ul>
+            </div>
+            <div class="question" id="q5">
+                <p>5. Which CSS property is used to change the font size?</p>
+                <ul class="options">
+                    <li><label><input type="radio" name="q5" value="0">font-style</label></li>
+                    <li><label><input type="radio" name="q5" value="1">font-size</label></li>
+                    <li><label><input type="radio" name="q5" value="0">text-size</label></li>
+                    <li><label><input type="radio" name="q5" value="0">text-font</label></li>
+                </ul>
+            </div>
+            <div class="btn-container">
+                <button type="button" id="submitQuiz">Submit Quiz</button>
+            </div>
+        </form>
+
+        <div class="progress-report" id="report">
+            <h3>Quiz Completed!</h3>
+            <p id="score"></p>
+            <p id="message"></p>
+        </div>
+
+        <div class="review" id="review">
+            <h3>Review Answers</h3>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function(){
+            let totalScore = 0;
+            let timeLeft = 60;
+            const progressFill = $('#progressFill');
+
+            let correctAnswers = {
+                q1: "Hyper Text Markup Language",
+                q2: "<a>",
+                q3: "color",
+                q4: "<img>",
+                q5: "font-size"
+                }
+            });
+
+            // Timer
+            let timer = setInterval(function(){
+                timeLeft--;
+                $('#time').text(timeLeft);
+                progressFill.css('width', (timeLeft/60*100) + '%');
+                if(timeLeft <= 0){
+                    clearInterval(timer);
+                    showResults();
+                }
+            }, 1000);
+
+            $('#submitQuiz').click(function(){
+                clearInterval(timer);
+                showResults();
+            });
+            function showResults(){
+    totalScore = 0;
+
+    // Highlight correct & wrong answers
+    $.each(correctAnswers, function(q, correctAns){
+        $(`#${q} .options li`).each(function(){
+            let optionText = $(this).text().trim();
+            if(optionText === correctAns){
+                $(this).addClass("correct"); // correct answer green
+            }
+            if($(this).find('input').is(':checked') && optionText !== correctAns){
+                $(this).addClass("wrong"); // wrong selection red
+            }
+        });
+
+        // Score calculation
+        let selected = $(`#${q} input:checked`).parent().text().trim();
+        if(selected === correctAns) totalScore++;
+    });
+
+    $('#quizForm').hide();
+    $('#report').show();
+    $('#score').text("Your Score: " + totalScore + " / 5");
+    $('#message').text(totalScore === 5 ? "Excellent!" : (totalScore >= 3 ? "Good job!" : "Better luck next time!"));
+
+    // Show review section
+    $('#review').show().html('<h3>Review Answers</h3>');
+    $.each(correctAnswers, function(q, correctAns){
+        let selected = $(`#${q} input:checked`).parent().text().trim() || "Not Answered";
+        let statusClass = selected === correctAns ? "correct-text" : "wrong-text";
+        $('#review').append(`<p>${q.toUpperCase()}: Your Answer: <span class="${statusClass}">${selected}</span> | Correct Answer: <strong>${correctAns}</strong></p>`);
+    });
+}
+
+
+       
+</body>
+</html>

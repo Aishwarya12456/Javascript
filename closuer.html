@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // function outer(o1){
+        //     let ctr=0;
+        //     console.log(ctr);
+        //     function inner(i1)
+        //     {
+                
+        //          ctr++;
+        //          console.log("inside inner",ctr);   
+                
+        //         return o1*i1
+            
+        //     }
+        //     return inner;
+        // }
+        // const newvalue=outer(3);
+        // const newvalue2=newvalue(4);
+        // console.log(newvalue(2));
+
+
+
+        // const valueofcounter=outer();
+        // valueofcounter();
+        // valueofcounter();
+
+
+
+
+       for (let i=1;i<=5;i++)
+      {
+        setTimeout(()=>{
+          console.log(i);
+        },1000);
+      }
+      for (var i=1;i<=5;i++)
+      {
+        (function(x){
+        setTimeout(()=>{
+          console.log(x);
+        },1000);
+      })(i);
+      }
+    
+    </script>
+</body>
+</html>

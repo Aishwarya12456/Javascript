@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+    //     function fetchSomeData(callback)
+    //     {
+    //         setTimeout(()=>{
+    //             callback("Data is in process");
+
+
+    //         },1000);
+    //     }
+    //     fetchSomeData(i=>console.log(i));
+    // </script>
+    <script>
+    function fetchSomeData(fun)
+        {
+            setTimeout(()=>{
+                fun("Data is in process");
+
+
+            },1000);
+        }
+        Outermost((data)=>{
+            Outerfirst(()=>{
+                Outersecond(()=>{
+                    console.log(data);
+
+                })
+            });;
+        });
+        fetchSomeData(i=>console.log(i));
+    </script>
+
+</body>
+</html>

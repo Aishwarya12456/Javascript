@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>callstack</title>
+</head>
+<body>
+    <script>
+        function f1()
+        {
+            document.writeln("function f1()")
+
+        }
+        function f2()
+        {
+            document.writeln("function f2()")
+
+        }
+        function f3()
+        {
+            document.writeln("function f3()")
+            
+        }
+        function infinite()
+        {
+
+        }
+        console.log("strated");
+        setTimeout(()=>{
+            console.log("calling infinite()");
+            infinite();
+            console.log("end infinite()")
+            
+        },0);
+        console.log("ended")
+        console.log("call stack=> Webapis=>callback queue=>evenloop=>")
+        
+        f1();
+        f2();
+        f3();
+    </script>
+</body>
+</html>

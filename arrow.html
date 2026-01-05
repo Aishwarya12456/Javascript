@@ -1,0 +1,53 @@
+<!-- fuction -->
+
+<!-- function abc(x){
+    return x*x;
+
+}
+const abc=(x)=>{
+    return x*x
+}; -->
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arrow Function</title>
+    </head>
+<body>
+    <script>
+        const square=(x)=>{
+            return x*x;
+        }
+        const div=()=>2/3;
+        console.log(div(2,3));
+        const mult=(a,b)=>a*b;
+        console.log(mult(2,3));
+        console.log(square(3));
+        const hello=()=>"Welcome to Revature";
+        console.log(hello());
+        let data=[7,4,2,6,9];
+        let datasquare=data.map(i=>i*i);
+        console.log(datasquare);
+        function regular(){
+            this.num=2;
+            setTimeout(function (){
+                console.log(this.num);
+
+            },1000);
+        }
+        regular();
+        function arrowregular(){
+            this.num=2;
+            setTimeout(()=>{
+                console.log("this is arrow function:",this.num);
+            },500)
+        }
+        arrowregular();
+    </script>
+    
+</body>
+</html>
