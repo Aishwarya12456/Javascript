@@ -143,4 +143,41 @@ validateUser(user1, isValid => {
 // Difficult to maintain or add new steps
 // Error handling becomes messy
 
+  // Q13
+      async function fetchData(url) {
+        try {
+            const response = await fetch(url);
+            const data = await response.json();
+            console.log(data);
+        } catch (error) {
+            console.error("Error fetching data:", error);
+        }
+    }
 
+
+    // Q14
+        //14. DOM Manipulation – Dynamic UIYou click a button and dynamically add a new list item to <ul>.Which DOM methods will you use
+    document.getElementById("addItemButton").addEventListener("click", function() {
+        const newItem = document.createElement("li");
+        newItem.textContent = "New List Item";
+
+        const list = document.getElementById("myList");
+        list.appendChild(newItem);
+    });
+
+    // Q15
+        //15. Event Listeners – Form ValidationA form should display an error message when submitted without input.Explain how addEventListener() helps.
+        document.getElementById("myForm").addEventListener("submit", function(event) {
+        event.preventDefault(); 
+
+        const inputField = document.getElementById("inputField");
+        const errorMessage = document.getElementById("errorMessage");
+
+        if (inputField.value.trim() === "") {
+            errorMessage.textContent = "This field is required.";
+            errorMessage.style.color = "red";
+        } else {
+            errorMessage.textContent = "";
+            console.log("Form submitted with value:", inputField.value);
+        }
+    });
